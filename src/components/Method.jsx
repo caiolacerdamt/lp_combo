@@ -214,7 +214,7 @@ export default function Method() {
         </div>
       </div>
 
-      <div ref={pinRef} className="relative flex min-h-screen items-center">
+      <div id="metodo-estudos" ref={pinRef} className="relative flex min-h-screen items-center">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <p className="method-reveal max-w-lg text-lg leading-relaxed text-papel">

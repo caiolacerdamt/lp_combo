@@ -111,10 +111,10 @@ export default function Hero() {
 
           <div data-fade className="mt-10">
             <a
-              href="#oferta"
+              href="#metodo-estudos"
               onClick={(e) => {
                 e.preventDefault()
-                scrollToId('#oferta')
+                scrollToId('#metodo-estudos')
               }}
               className="btn-primary"
             >
