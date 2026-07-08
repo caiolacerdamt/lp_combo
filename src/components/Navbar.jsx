@@ -70,10 +70,7 @@ export default function Navbar() {
           <LogoMark />
           <span className="leading-tight">
             <span className="block font-display text-[0.95rem] font-bold tracking-tight [font-stretch:112%]">
-              Combo Banco do Brasil
-            </span>
-            <span className="block text-[0.62rem] tracking-[0.14em] text-neblina uppercase">
-              Preparação independente
+              Combo Banco do Brasil - Passou Concursos
             </span>
           </span>
         </a>
