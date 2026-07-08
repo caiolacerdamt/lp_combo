@@ -3,28 +3,44 @@ import { gsap, useGSAP, reduceMotion } from '../lib/gsap'
 
 const PERGUNTAS = [
   {
-    q: 'Como e quando recebo o acesso?',
-    a: 'O acesso é liberado de forma imediata após a confirmação do pagamento. Você recebe tudo por e-mail: a apostila, o Decorex, o Sistema de Acompanhamento de Estudos e o convite da comunidade no WhatsApp.',
+    q: 'O que está incluído no material?',
+    a: 'Você recebe o Combo Passou Concursos Banco do Brasil, que inclui apostila completa e direcionada, sistema de acompanhamento de estudos, técnicas de estudo para concursos, controle de revisões, registro de ofensivas, questões por disciplina, Decorex com pegadinhas e pontos mais cobrados, além de acesso à comunidade no WhatsApp para avisos e atualizações sobre o concurso.',
   },
   {
-    q: 'Serve para quem está começando do zero?',
-    a: 'Sim. O material foi organizado em ordem de prioridade justamente para quem não sabe por onde começar: você segue a trilha, registra seus estudos na planilha e evolui no seu ritmo — mesmo com 1 hora livre por dia.',
+    q: 'Quem desenvolveu este material?',
+    a: 'O material foi desenvolvido pela equipe da Passou Concursos, com base no último edital do Banco do Brasil, na análise de provas anteriores da Cesgranrio e nos principais pontos cobrados em concursos bancários. A proposta é entregar um conteúdo simples, organizado e direcionado para quem quer estudar com mais clareza e parar de perder tempo com materiais soltos.',
   },
   {
-    q: 'O material está atualizado para o próximo edital?',
-    a: 'A apostila foi construída com base no último edital do Banco do Brasil, nas provas anteriores e no perfil da banca. Quando o novo edital sair, você é avisado na comunidade e recebe as orientações de ajuste da preparação.',
+    q: 'O material é indicado para iniciantes?',
+    a: 'Sim. O Combo Passou Concursos Banco do Brasil foi pensado para quem quer começar com direção, mesmo que esteja iniciando do zero. Você vai encontrar uma estrutura organizada para entender por onde começar, como estudar, como revisar e como acompanhar sua evolução até a prova.',
   },
   {
-    q: 'Funciona no celular?',
-    a: 'Sim. A apostila e o Decorex são digitais e abrem em qualquer dispositivo. A planilha de acompanhamento roda no Google Sheets, então você pode registrar seus estudos pelo celular ou pelo computador.',
+    q: 'Como acesso o material após a compra?',
+    a: 'Após a confirmação do pagamento, você recebe as instruções de acesso ao material digital. O acesso é simples, rápido e liberado para que você comece sua preparação o quanto antes.',
   },
   {
-    q: 'E se eu não gostar do material?',
-    a: 'Você tem 7 dias de garantia incondicional. Se o combo não fizer sentido para você, basta pedir o reembolso dentro desse prazo e devolvemos 100% do valor.',
+    q: 'O material é atualizado conforme o edital?',
+    a: 'Sim. O material foi construído com base no último edital do Banco do Brasil. Caso o novo edital traga mudanças relevantes, você será avisado sobre as principais atualizações e orientações dentro da comunidade no WhatsApp.',
   },
   {
-    q: 'O produto é do Banco do Brasil?',
-    a: 'Não. O Combo Banco do Brasil é um produto independente do Passou Concursos, sem vínculo oficial com o Banco do Brasil, a Cesgranrio ou qualquer instituição organizadora. As informações sobre vagas futuras são baseadas em projeções de mercado.',
+    q: 'Posso acessar pelo celular?',
+    a: 'Sim. O material é digital e pode ser acessado pelo celular, computador, tablet ou notebook. Assim, você consegue estudar em casa, no trabalho, no transporte ou em qualquer momento livre da sua rotina.',
+  },
+  {
+    q: 'Quanto tempo tenho de acesso?',
+    a: 'Você terá acesso ao material para estudar no seu ritmo e consultar sempre que precisar durante sua preparação. A ideia é que você possa usar o Combo Passou Concursos Banco do Brasil desde agora até a prova, acompanhando sua evolução com mais organização.',
+  },
+  {
+    q: 'O conteúdo serve para outros concursos bancários?',
+    a: 'O foco principal do material é o concurso do Banco do Brasil. Mas muitos conteúdos também aparecem em outros concursos da área bancária, como Português, Matemática, Matemática Financeira, Conhecimentos Bancários, Informática, Vendas e Atendimento. Ainda assim, toda a preparação foi pensada especialmente para o Banco do Brasil e para o perfil da Cesgranrio.',
+  },
+  {
+    q: 'Como funciona a política de reembolso?',
+    a: 'Você tem 7 dias de garantia para testar o material. Caso entenda que o Combo Passou Concursos Banco do Brasil não é para você, basta solicitar o reembolso dentro do prazo da garantia pelo canal de atendimento informado após a compra.',
+  },
+  {
+    q: 'Recebo nota fiscal?',
+    a: 'Sim. A nota fiscal pode ser solicitada após a compra pelo canal de atendimento.',
   },
 ]
 
