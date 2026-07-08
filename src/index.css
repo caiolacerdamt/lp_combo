@@ -264,6 +264,73 @@ body {
   }
 }
 
+/* Mural de prova social: duas esteiras infinitas em direções opostas */
+.feedback-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 70px,
+    black calc(100% - 70px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 70px,
+    black calc(100% - 70px),
+    transparent
+  );
+}
+@media (min-width: 640px) {
+  .feedback-row {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 200px,
+      black calc(100% - 200px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 200px,
+      black calc(100% - 200px),
+      transparent
+    );
+  }
+}
+.feedback-track {
+  display: flex;
+  width: max-content;
+}
+.feedback-row:hover .feedback-track,
+.feedback-row:focus-within .feedback-track {
+  animation-play-state: paused;
+}
+@keyframes feedback-scroll-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes feedback-scroll-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+:root.motion-full .feedback-track-left {
+  animation: feedback-scroll-left linear infinite;
+}
+:root.motion-full .feedback-track-right {
+  animation: feedback-scroll-right linear infinite;
+}
+
 /* Movimento reduzido: mata animações CSS, exceto quando o JS força ?motion=full */
 @media (prefers-reduced-motion: reduce) {
   :root:not(.motion-full) *,

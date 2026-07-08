@@ -80,6 +80,96 @@ function MiniWhats() {
   )
 }
 
+const FEEDBACK_ROWS = [
+  {
+    dir: 'left',
+    duration: 46,
+    items: [
+      {
+        src: '/feedback2.jpeg',
+        ratio: '1206/643',
+        tilt: -2,
+        alt: 'Comentário de aluno: "o melhor material que eu já vi até hoje", com elogio aos bônus incluídos',
+      },
+      {
+        src: '/feedback5.jpeg',
+        ratio: '1206/425',
+        tilt: 1.4,
+        alt: 'Comentário de aluno: "sem dúvidas é a melhor plataforma do Brasil"',
+      },
+      {
+        src: '/feedback7.jpeg',
+        ratio: '1206/522',
+        tilt: -1.2,
+        alt: 'Comentário de aluno recomendando a apostila pela didática e pelo atendimento',
+      },
+      {
+        src: '/feedback3.jpeg',
+        ratio: '1206/397',
+        tilt: 2,
+        alt: 'Comentário de aluno elogiando os métodos de estudo extras incluídos no combo',
+      },
+    ],
+  },
+  {
+    dir: 'right',
+    duration: 40,
+    items: [
+      {
+        src: '/feedback1.jpeg',
+        ratio: '1206/789',
+        tilt: 1,
+        alt: 'Mensagem de aluno no WhatsApp elogiando as questões comentadas da apostila',
+      },
+      {
+        src: '/feedback4.jpeg',
+        ratio: '1206/396',
+        tilt: -1.6,
+        alt: 'Comentário de aluno: "comprei a apostila, excelente, muito fácil de entender"',
+      },
+      {
+        src: '/feedback8.jpeg',
+        ratio: '1206/403',
+        tilt: 1.8,
+        alt: 'Comentário de aluno: "adorei os métodos de estudo e atendimento, equipe sensacional"',
+      },
+      {
+        src: '/feedback6.jpeg',
+        ratio: '1206/492',
+        tilt: -2,
+        alt: 'Comentário de aluno elogiando a qualidade do material e do atendimento',
+      },
+    ],
+  },
+]
+
+function FeedbackCard({ src, ratio, tilt, alt }) {
+  return (
+    <div
+      className="feedback-card w-[240px] shrink-0 overflow-hidden rounded-2xl border border-neblina/15 bg-tinta shadow-[0_30px_60px_-25px_rgb(0_0_0/0.7)] sm:w-[300px]"
+      style={{ aspectRatio: ratio, transform: `rotate(${tilt}deg)` }}
+    >
+      <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+    </div>
+  )
+}
+
+function FeedbackRow({ dir, duration, items }) {
+  const doubled = [...items, ...items]
+  return (
+    <div className="feedback-row">
+      <div
+        className={`feedback-track items-start gap-5 py-3 ${dir === 'left' ? 'feedback-track-left' : 'feedback-track-right'}`}
+        style={{ animationDuration: `${duration}s` }}
+      >
+        {doubled.map((item, i) => (
+          <FeedbackCard key={`${item.src}-${i}`} {...item} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 const ENTREGAS = [
   {
     title: 'Sistema de Acompanhamento de Estudos',
@@ -166,7 +256,7 @@ export default function Offer() {
       })
 
       if (reduceMotion()) {
-        gsap.from([...q('.ent-row'), boxRef.current], {
+        gsap.from([...q('.ent-row'), q('.proof-reveal')[0], boxRef.current], {
           autoAlpha: 0,
           duration: 0.7,
           stagger: 0.15,
@@ -194,6 +284,14 @@ export default function Offer() {
           stagger: 0.12,
           scrollTrigger: { trigger: row, start: 'top 75%', once: true },
         })
+      })
+
+      gsap.from(q('.proof-reveal'), {
+        autoAlpha: 0,
+        y: 30,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: q('.proof-reveal')[0], start: 'top 78%', once: true },
       })
 
       const tl = gsap.timeline({
@@ -299,6 +397,24 @@ export default function Offer() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* mural de prova social: prints reais de alunos */}
+        <div className="proof-reveal mt-20 lg:mt-28">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow text-ambar">Prova social</p>
+            <h3 className="mt-2 font-display text-2xl font-bold [font-stretch:114%] sm:text-3xl">
+              Não é só a gente que fala bem.
+            </h3>
+            <p className="mt-3 leading-relaxed text-neblina">
+              Prints reais de alunos, sem cortes e sem atores — recebidos direto no WhatsApp e nos
+              comentários do Instagram.
+            </p>
+          </div>
+          <div className="mt-10 space-y-4">
+            <FeedbackRow {...FEEDBACK_ROWS[0]} />
+            <FeedbackRow {...FEEDBACK_ROWS[1]} />
+          </div>
         </div>
 
         {/* fechamento: garantia, preço e CTA */}
