@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+
+# Build output (gerado pelo CI)
+dist
+
+# Sistema / editor
+.DS_Store
+*.local
+Thumbs.db
+
+# Variáveis de ambiente / segredos (nunca commitar)
+.env
+.env.*
+*.pem
+*.key
+*.local
+
+# Ferramentas locais do Claude Code (não precisam ir pro repositório)
+.claude/
+.agents/
+skills-lock.json
+.playwright-mcp/
+
+# Imagens-fonte originais (as versões usadas pelo site estão em /public)
+/Banco.png
+/Capa Apostila.png
+/Capa_Apostila-removebg-preview.png
+/logo_passou_concursos-removebg-preview.png
+/logo_passou_concursos.png
