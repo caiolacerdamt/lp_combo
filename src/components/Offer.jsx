@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { gsap, ScrollTrigger, useGSAP, reduceMotion } from '../lib/gsap'
-import { CHECKOUT_URL, PRICE, PRICE_ANCHOR } from '../config'
+import { PRICE, PRICE_ANCHOR } from '../config'
+
+const OFFER_CHECKOUT_URL = 'https://pay.cakto.com.br/8pjthx9_970309'
 
 function MiniPlanilha() {
   return (
@@ -210,6 +212,7 @@ export default function Offer() {
         .from(q('.price-new'), { autoAlpha: 0, scale: 0.85, duration: 0.55, ease: 'back.out(2)' })
         .from(q('.offer-timer'), { autoAlpha: 0, y: 10, duration: 0.4 })
         .from(q('.offer-ctas'), { autoAlpha: 0, y: 18, duration: 0.5 })
+        .from(q('.offer-mobile-guarantee'), { autoAlpha: 0, y: 10, duration: 0.35 })
         .call(() => {
           gsap.to(ctaRef.current, {
             scale: 1.025,
@@ -233,7 +236,7 @@ export default function Offer() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 py-24 lg:py-32">
+      <div className="relative mx-auto max-w-6xl px-5 pt-24 pb-10 sm:pb-24 lg:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="offer-reveal headline text-[clamp(1.9rem,4vw,3.1rem)]">
             Hoje, você tem a oportunidade de sair na frente e começar a construir a sua{' '}
@@ -334,14 +337,38 @@ export default function Offer() {
             </p>
 
             <div className="offer-ctas mt-7 flex flex-col items-center gap-3">
-              <a ref={ctaRef} href={CHECKOUT_URL} className="btn-primary w-full max-w-md !py-4 !text-lg">
+              <a
+                ref={ctaRef}
+                href={OFFER_CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary w-full max-w-md !py-4 !text-lg"
+              >
                 Garantir meu acesso agora
               </a>
-              <a href={CHECKOUT_URL} className="btn-ghost w-full max-w-md">
+              <a
+                href={OFFER_CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost w-full max-w-md"
+              >
                 Começar antes do edital sair
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="offer-mobile-guarantee mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-verde/25 bg-verde/10 px-3 py-2 text-xs font-bold tracking-[0.08em] text-verde uppercase sm:hidden">
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+            <path
+              d="M8 1.8 13 3.7v3.8c0 3.1-2 5.2-5 6.7-3-1.5-5-3.6-5-6.7V3.7L8 1.8Z"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            <path d="m5.6 8 1.6 1.6 3.3-3.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          7 dias de garantia
         </div>
       </div>
     </section>
