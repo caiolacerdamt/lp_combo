@@ -61,5 +61,58 @@
     /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+<script>
+(function () {
+  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'];
+  var STORE = 'cakto_trk';
+
+  function fromURL() {
+    var q = new URLSearchParams(window.location.search), out = {};
+    KEYS.forEach(function (k) { if (q.get(k)) out[k] = q.get(k); });
+    return out;
+  }
+
+  function load() {
+    var url = fromURL();
+    if (Object.keys(url).length) {
+      try { localStorage.setItem(STORE, JSON.stringify(url)); } catch (e) {}
+      return url;
+    }
+    try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
+  }
+
+  var params = load();
+  if (!Object.keys(params).length) return;
+
+  function decorate(a) {
+    if (!a || !a.href || a.href.indexOf('cakto.com.br') === -1) return;
+    try {
+      var u = new URL(a.href);
+      Object.keys(params).forEach(function (k) {
+        if (!u.searchParams.has(k)) u.searchParams.set(k, params[k]);
+      });
+      a.href = u.toString();
+    } catch (e) {}
+  }
+
+  function decorateAll() {
+    document.querySelectorAll('a[href*="cakto.com.br"]').forEach(decorate);
+  }
+
+  decorateAll();
+
+  var pending = false;
+  new MutationObserver(function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; decorateAll(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="cakto.com.br"]');
+    if (a) decorate(a);
+  }, true);
+})();
+</script>
   </body>
 </html>
