@@ -6,6 +6,7 @@ const MATERIAS = [
   { nome: 'Língua portuguesa', peso: 0.84, tag: 'prioridade alta' },
   { nome: 'Matemática financeira', peso: 0.78, tag: 'prioridade alta' },
   { nome: 'Redação', peso: 0.7, tag: 'prioridade alta' },
+  { nome: 'Vendas e Negociação', peso: 0.66, tag: 'prioridade alta' },
   { nome: 'Conhecimentos em informática', peso: 0.62, tag: 'prioridade média' },
   { nome: 'Atualidades do mercado financeiro', peso: 0.54, tag: 'prioridade média' },
   { nome: 'Língua inglesa', peso: 0.45, tag: 'prioridade média' },
@@ -128,8 +129,8 @@ export default function Products() {
         </div>
 
         {/* Produto 1 — Apostila Direcionada */}
-        <div className="prod-block mt-16 grid items-center gap-12 lg:mt-24 lg:grid-cols-2 lg:gap-16">
-          <div className="prod-reveal flex justify-center">
+        <div className="prod-block mt-16 grid gap-12 lg:mt-24 lg:grid-cols-2 lg:gap-16">
+          <div className="prod-reveal flex h-full items-center justify-center self-stretch">
             <img
               src="/capa-apostila-nobg.png"
               alt="Apostila Completa Banco do Brasil — Escriturário / Agente Comercial, edição 2026/2027"
