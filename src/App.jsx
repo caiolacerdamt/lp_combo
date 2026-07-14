@@ -12,7 +12,6 @@ import Products from './components/Products.jsx'
 import Offer from './components/Offer.jsx'
 import Faq from './components/Faq.jsx'
 import Footer from './components/Footer.jsx'
-import ContactWidget from './components/ContactWidget.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -53,7 +52,6 @@ export default function App() {
         <Faq />
       </main>
       <Footer />
-      <ContactWidget />
       <div className="grain" aria-hidden="true" />
     </>
   )
