@@ -135,12 +135,22 @@ export default function Hero() {
         <div className="relative lg:mr-6">
           <div className="hero-photo-wrap relative">
             <div className="hero-photo relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] lg:aspect-[4/5]">
-              <img
-                src="/banco.png"
-                alt="Fachada de um edifício do Banco do Brasil com palmeiras em frente"
-                fetchPriority="high"
-                className="h-full w-full object-cover"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/banco-640.webp 640w, /banco-997.webp 997w"
+                  sizes="(min-width: 1024px) 440px, 92vw"
+                />
+                <img
+                  src="/banco-997.webp"
+                  alt="Fachada de um edifício do Banco do Brasil com palmeiras em frente"
+                  width={997}
+                  height={1578}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </picture>
               <div
                 className="absolute inset-0 bg-gradient-to-t from-noite/55 via-transparent to-transparent"
                 aria-hidden="true"

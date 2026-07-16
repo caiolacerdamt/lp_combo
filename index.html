@@ -25,31 +25,6 @@
     fbq('track', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
-    <script>
-    (function() {
-      if (window.__metaPixelRouteTrackingInstalled) return;
-      window.__metaPixelRouteTrackingInstalled = true;
-
-      var lastTrackedUrl = window.location.href;
-      var trackRoutePageView = function() {
-        if (!window.fbq || window.location.href === lastTrackedUrl) return;
-        lastTrackedUrl = window.location.href;
-        window.fbq('track', 'PageView');
-      };
-      var wrapHistoryMethod = function(method) {
-        var original = window.history[method];
-        window.history[method] = function() {
-          var result = original.apply(this, arguments);
-          trackRoutePageView();
-          return result;
-        };
-      };
-
-      wrapHistoryMethod('pushState');
-      wrapHistoryMethod('replaceState');
-      window.addEventListener('popstate', trackRoutePageView);
-    })();
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Combo Banco do Brasil — Comece sua preparação com direção</title>
     <meta
@@ -57,11 +32,27 @@
       content="Preparação independente para o próximo concurso do Banco do Brasil: apostila direcionada, Decorex e sistema de acompanhamento de estudos. Comece antes do edital sair."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400..800;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="/banco-640.webp"
+      imagesrcset="/banco-640.webp 640w, /banco-997.webp 997w"
+      imagesizes="(min-width: 1024px) 440px, 92vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/archivo-latin.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/public-sans-latin.woff2"
+      type="font/woff2"
+      crossorigin
     />
   </head>
   <body>
@@ -108,14 +99,7 @@
     document.querySelectorAll('a[href*="cakto.com.br"]').forEach(decorate);
   }
 
-  decorateAll();
-
-  var pending = false;
-  new MutationObserver(function () {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(function () { pending = false; decorateAll(); });
-  }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('load', decorateAll, { once: true });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="cakto.com.br"]');

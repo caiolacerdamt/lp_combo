@@ -144,7 +144,10 @@ export default function Filter() {
               <img
                 src={TIRED_IMG}
                 alt="Candidato cansado com a mão na cabeça diante do notebook"
+                width={900}
+                height={600}
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <p className="absolute bottom-0 z-10 w-full px-4 py-3 font-mono text-[0.68rem] tracking-wide text-papel/90 uppercase">

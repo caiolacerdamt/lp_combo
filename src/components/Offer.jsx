@@ -144,12 +144,22 @@ const FEEDBACK_ROWS = [
 ]
 
 function FeedbackCard({ src, ratio, tilt, alt }) {
+  const [width, height] = ratio.split('/').map(Number)
+
   return (
     <div
       className="feedback-card w-[240px] shrink-0 overflow-hidden rounded-2xl border border-neblina/15 bg-tinta shadow-[0_30px_60px_-25px_rgb(0_0_0/0.7)] sm:w-[300px]"
       style={{ aspectRatio: ratio, transform: `rotate(${tilt}deg)` }}
     >
-      <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+      />
     </div>
   )
 }
@@ -195,7 +205,10 @@ const ENTREGAS = [
       <img
         src="/capa-apostila-nobg.png"
         alt="Apostila Completa Banco do Brasil"
+        width={390}
+        height={640}
         loading="lazy"
+        decoding="async"
         className="w-[210px] drop-shadow-[0_30px_36px_rgb(0_0_0/0.5)] sm:w-[240px]"
       />
     ),

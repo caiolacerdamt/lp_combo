@@ -128,7 +128,10 @@ export default function Shock() {
           <img
             src={HALL_IMG}
             alt=""
+            width={1800}
+            height={1200}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover opacity-25 grayscale"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-breu via-breu/88 to-breu/55" />

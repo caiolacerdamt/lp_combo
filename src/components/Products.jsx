@@ -134,7 +134,10 @@ export default function Products() {
             <img
               src="/capa-apostila-nobg.png"
               alt="Apostila Completa Banco do Brasil — Escriturário / Agente Comercial, edição 2026/2027"
+              width={390}
+              height={640}
               loading="lazy"
+              decoding="async"
               className="gentle-float w-[280px] drop-shadow-[0_36px_44px_rgb(11_21_36/0.4)] sm:w-[340px]"
             />
           </div>
