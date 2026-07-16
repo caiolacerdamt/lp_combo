@@ -44,8 +44,9 @@ export default function Hero() {
 
       if (reduceMotion()) {
         // modo calmo: só fade de opacidade, sem deslocamento nem loops
+        gsap.set(q('.hero-photo'), { scale: 1 })
         gsap.from(
-          [...q('.hero-title'), ...q('[data-fade]'), ...q('.hero-photo'), ...q('.stat-card')],
+          [...q('.hero-title'), ...q('[data-fade]'), ...q('.stat-card')],
           { autoAlpha: 0, duration: 0.8, ease: 'power1.out', stagger: 0.08 },
         )
         return
@@ -54,7 +55,6 @@ export default function Hero() {
       gsap.set(q('.hero-title'), { autoAlpha: 0 })
       gsap.set(q('[data-fade]'), { autoAlpha: 0, y: 26 })
       gsap.set(q('.stat-card'), { autoAlpha: 0, y: 30 })
-      gsap.set(q('.hero-photo'), { autoAlpha: 0, scale: 1.12 })
 
       const build = contextSafe(() => {
         const split = SplitText.create(q('.hero-title')[0], {
@@ -69,7 +69,7 @@ export default function Hero() {
           .to(q('[data-fade]'), { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.12 }, '-=0.55')
           .to(
             q('.hero-photo'),
-            { autoAlpha: 1, scale: 1, duration: 1.5, ease: 'power2.out' },
+            { scale: 1, duration: 1.2, ease: 'power2.out' },
             0.4,
           )
           .to(

@@ -135,6 +135,11 @@ body {
 }
 
 @layer components {
+  .hero-photo {
+    transform: scale(1.035);
+    will-change: transform;
+  }
+
   .headline {
     font-family: var(--font-display);
     font-stretch: 116%;
