@@ -11,7 +11,7 @@ const LINKS = [
 function LogoMark() {
   return (
     <img
-      src="/logo-passou.png"
+      src="/logo-passou.webp"
       alt="Passou Concursos"
       className="h-9 w-9 shrink-0"
       width="36"

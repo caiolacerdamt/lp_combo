@@ -17,7 +17,7 @@ npm run preview   # serve o build localmente
 
 1. **Link do checkout** — edite [src/config.js](src/config.js) e troque `CHECKOUT_URL` pelo link real (Hotmart, Kiwify, Eduzz…). Hoje ele aponta para a própria seção de oferta (`#oferta`).
 2. **Preço** — `PRICE` e `PRICE_ANCHOR` também ficam em `src/config.js`.
-3. **Imagens** — o hero usa as versões responsivas `public/banco-640.webp` e `public/banco-997.webp`; a apostila usa `public/capa-apostila-nobg.png`. Duas fotos de apoio ainda vêm do Unsplash via hotlink (sala vazia em `Shock.jsx` e candidato cansado em `Filter.jsx`); para não depender de terceiros, baixe-as para `public/` e atualize as constantes `*_IMG`.
+3. **Imagens** — o hero usa as versões responsivas `public/banco-480.webp` e `public/banco-768.webp`; a apostila usa `public/capa-apostila-nobg.webp`. A foto da sala de prova também é local e responsiva. A foto de apoio em `Filter.jsx` ainda vem do Unsplash via hotlink.
 
 ## Estrutura narrativa (uma seção por "questão")
 

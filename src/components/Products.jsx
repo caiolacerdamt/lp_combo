@@ -132,7 +132,7 @@ export default function Products() {
         <div className="prod-block mt-16 grid gap-12 lg:mt-24 lg:grid-cols-2 lg:gap-16">
           <div className="prod-reveal flex h-full items-center justify-center self-stretch">
             <img
-              src="/capa-apostila-nobg.png"
+              src="/capa-apostila-nobg.webp"
               alt="Apostila Completa Banco do Brasil — Escriturário / Agente Comercial, edição 2026/2027"
               width={390}
               height={640}

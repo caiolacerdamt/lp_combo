@@ -138,14 +138,14 @@ export default function Hero() {
               <picture>
                 <source
                   type="image/webp"
-                  srcSet="/banco-640.webp 640w, /banco-997.webp 997w"
+                  srcSet="/banco-480.webp 480w, /banco-768.webp 768w"
                   sizes="(min-width: 1024px) 440px, 92vw"
                 />
                 <img
-                  src="/banco-997.webp"
+                  src="/banco-768.webp"
                   alt="Fachada de um edifício do Banco do Brasil com palmeiras em frente"
-                  width={997}
-                  height={1578}
+                  width={768}
+                  height={1216}
                   fetchPriority="high"
                   decoding="async"
                   className="h-full w-full object-cover"

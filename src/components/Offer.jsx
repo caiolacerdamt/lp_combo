@@ -203,7 +203,7 @@ const ENTREGAS = [
     ],
     visual: (
       <img
-        src="/capa-apostila-nobg.png"
+        src="/capa-apostila-nobg.webp"
         alt="Apostila Completa Banco do Brasil"
         width={390}
         height={640}

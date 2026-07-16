@@ -1,8 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap'
 
-const HALL_IMG =
-  'https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?auto=format&fit=crop&w=1800&q=70'
+const HALL_IMG = '/sala-prova-768.webp'
 
 // sala com 10 candidatos; estes 5 vão embora (47,6% ≈ metade)
 const SAEM = new Set([1, 3, 4, 6, 8])
@@ -128,8 +127,10 @@ export default function Shock() {
           <img
             src={HALL_IMG}
             alt=""
-            width={1800}
-            height={1200}
+            srcSet="/sala-prova-480.webp 480w, /sala-prova-768.webp 768w"
+            sizes="100vw"
+            width={768}
+            height={1152}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover opacity-25 grayscale"
