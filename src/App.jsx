@@ -1,59 +1,17 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { gsap, ScrollTrigger, reduceMotion, motionMode } from './lib/gsap'
 import { setLenis } from './lib/scroll'
 
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
-
-const DeferredContent = lazy(() => import('./components/DeferredContent.jsx'))
-const DEFERRED_CONTENT_EVENT = 'deferred-content:activate'
-
-function DeferredSections() {
-  const [isEnabled, setIsEnabled] = useState(false)
-  const [pendingTarget, setPendingTarget] = useState(null)
-
-  const enable = useCallback((target) => {
-    if (target) setPendingTarget(target)
-    setIsEnabled(true)
-  }, [])
-
-  useEffect(() => {
-    const onActivate = (event) => enable(event.detail)
-    window.addEventListener(DEFERRED_CONTENT_EVENT, onActivate)
-
-    let firstFrame
-    let secondFrame
-    let idleCallback
-    let timeout
-
-    firstFrame = window.requestAnimationFrame(() => {
-      secondFrame = window.requestAnimationFrame(() => {
-        if ('requestIdleCallback' in window) {
-          idleCallback = window.requestIdleCallback(() => enable())
-        } else {
-          timeout = window.setTimeout(() => enable(), 0)
-        }
-      })
-    })
-
-    return () => {
-      window.removeEventListener(DEFERRED_CONTENT_EVENT, onActivate)
-      window.cancelAnimationFrame(firstFrame)
-      window.cancelAnimationFrame(secondFrame)
-      if (idleCallback) window.cancelIdleCallback(idleCallback)
-      window.clearTimeout(timeout)
-    }
-  }, [enable])
-
-  if (!isEnabled) return null
-
-  return (
-    <Suspense fallback={null}>
-      <DeferredContent pendingTarget={pendingTarget} onTargetHandled={() => setPendingTarget(null)} />
-    </Suspense>
-  )
-}
+import Shock from './components/Shock.jsx'
+import Filter from './components/Filter.jsx'
+import Method from './components/Method.jsx'
+import Products from './components/Products.jsx'
+import Offer from './components/Offer.jsx'
+import Faq from './components/Faq.jsx'
+import Footer from './components/Footer.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -86,8 +44,14 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <DeferredSections />
+        <Shock />
+        <Filter />
+        <Method />
+        <Products />
+        <Offer />
+        <Faq />
       </main>
+      <Footer />
       <div className="grain" aria-hidden="true" />
     </>
   )
