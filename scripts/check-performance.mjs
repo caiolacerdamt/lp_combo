@@ -7,6 +7,7 @@ const read = (file) => readFile(resolve(root, file), 'utf8')
 
 const index = await read('index.html')
 const hero = await read('src/components/Hero.jsx')
+const app = await read('src/App.jsx')
 const shock = await read('src/components/Shock.jsx')
 const navbar = await read('src/components/Navbar.jsx')
 const products = await read('src/components/Products.jsx')
@@ -28,6 +29,9 @@ assert(navbar.includes('/logo-passou.webp'), 'O logo precisa usar WebP.')
 assert(products.includes('/capa-apostila-nobg.webp'), 'A capa do produto precisa usar WebP.')
 assert(offer.includes('/capa-apostila-nobg.webp'), 'A capa da oferta precisa usar WebP.')
 assert(cacheRules.includes('max-age=31536000'), 'Os assets estáticos precisam de cache de um ano.')
+
+assert(app.includes("lazy(() => import('./components/DeferredContent.jsx'))",), 'The below-the-fold content must load on demand.')
+assert(!app.includes("import Shock from './components/Shock.jsx'"), 'The below-the-fold content must not enter the initial bundle.')
 
 for (const asset of [
   'public/banco-480.webp',
